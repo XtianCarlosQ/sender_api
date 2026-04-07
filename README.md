@@ -59,3 +59,12 @@ flutter analyze
 ## Nota operativa
 
 Si `alarma-api` responde `503` o hay bloqueo de `CORS`, la UI seguira funcionando pero el envio real dependera de que Render reactive el servicio y permita solicitudes desde web.
+
+## Hallazgo importante de debugging web
+
+- El endpoint `POST https://alarma-api.onrender.com/events` funciona desde PowerShell.
+- El mismo endpoint falla desde navegador por `CORS`, no por el payload.
+- El preflight `OPTIONS` responde `400 Disallowed CORS origin` para el origen local de la app web.
+- Conclusión: la app web no estaba mal en el contrato JSON; el bloqueo real viene del backend para navegador.
+
+Consulta tambien `docs/WEB_CORS_DEBUG.md`.

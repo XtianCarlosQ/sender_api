@@ -72,4 +72,11 @@ class SenderResponse {
 
   /// Indicates whether the last request failed before reaching the backend.
   bool get hasError => errorMessage != null && errorMessage!.isNotEmpty;
+
+  /// Helps the UI explain that the failure happened in the browser security layer.
+  bool get isCorsError {
+    // If the current error text mentions CORS, we know the browser blocked the
+    // request before the API could answer the POST normally.
+    return (errorMessage ?? '').toLowerCase().contains('cors');
+  }
 }

@@ -13,8 +13,11 @@ class ResponsePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // We read the theme once so all child widgets share the same visual tokens.
     final ThemeData theme = Theme.of(context);
+    // We cache the latest response because several sections use the same object.
     final SenderResponse? response = controller.latestResponse;
+    // Errors use the error color; successful or idle states keep the primary one.
     final Color tone = response?.hasError == true
         ? theme.colorScheme.error
         : theme.colorScheme.primary;
@@ -61,8 +64,41 @@ class ResponsePanel extends StatelessWidget {
               content: response?.errorMessage ?? 'Sin errores de transporte.',
               tone: response?.hasError == true ? theme.colorScheme.error : null,
             ),
+            if (response?.isCorsError == true) ...<Widget>[
+              const SizedBox(height: 16),
+              _CorsHint(theme: theme),
+            ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Gives the learner a focused explanation when the browser blocks CORS.
+class _CorsHint extends StatelessWidget {
+  const _CorsHint({required this.theme});
+
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.error.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: theme.colorScheme.error.withValues(alpha: 0.18),
+        ),
+      ),
+      child: Text(
+        'Tip de debugging: el endpoint funciona desde PowerShell porque alli no '
+        'existe la politica Same-Origin del navegador. Para que Flutter web '
+        'pueda enviar el POST, alarma-api debe devolver Access-Control-Allow-Origin '
+        'para el origen de la app y aceptar el preflight OPTIONS.',
+        style: theme.textTheme.bodyMedium,
       ),
     );
   }

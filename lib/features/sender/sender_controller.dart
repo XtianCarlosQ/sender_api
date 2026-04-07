@@ -77,26 +77,37 @@ class SenderController extends ChangeNotifier {
 
   /// Validates the current payload and sends it to the backend when valid.
   Future<void> sendEvent() async {
+    // We validate first so the network layer only receives complete payloads.
     final String? validationError = _validate();
     if (validationError != null) {
+      // We surface the validation problem directly in the form.
       _validationMessage = validationError;
+      // If validation fails, we clear the previous response to avoid stale data.
       _latestResponse = null;
+      // We notify the widgets so they can redraw the validation state.
       notifyListeners();
       return;
     }
 
+    // Once the form is valid, we clear any previous validation message.
     _validationMessage = null;
+    // The loading flag disables the button and updates the response panel.
     _isLoading = true;
+    // This redraw shows the spinner immediately.
     notifyListeners();
 
+    // The controller creates the domain payload from the current form fields.
     final SenderPayload payload = SenderPayload(
       eventType: _eventType.trim(),
       message: _message.trim(),
       alarmType: _alarmType,
     );
 
+    // The HTTP client performs the real request and returns a normalized result.
     _latestResponse = await _apiClient.sendEvent(payload);
+    // The request finished, so we can unlock the UI.
     _isLoading = false;
+    // This redraw paints the new body, status code, or transport error.
     notifyListeners();
   }
 
