@@ -1,31 +1,42 @@
 import 'package:flutter/material.dart';
 
-/// Provides the responsive page shell shared by the phase 1 interface.
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/theme_controller.dart';
+
+/// Proporciona la envoltura visual compartida por la interfaz principal.
 class AppShell extends StatelessWidget {
-  /// Creates the shell with a compact header and a content container.
+  /// Crea la estructura general con cabecera compacta y contenedor principal.
   const AppShell({
     super.key,
     required this.title,
     required this.subtitle,
     required this.child,
+    required this.themeController,
   });
 
-  /// Primary title shown above the main action.
+  /// Titulo principal mostrado arriba de la accion.
   final String title;
 
-  /// Supporting text that explains the current screen purpose.
+  /// Texto secundario que explica el objetivo de la pantalla.
   final String subtitle;
 
-  /// Screen content rendered inside the main card container.
+  /// Contenido principal de la pantalla.
   final Widget child;
+
+  /// Controlador que alterna entre tema claro y oscuro.
+  final ThemeController themeController;
 
   @override
   Widget build(BuildContext context) {
-    // We read the active theme once so all nested widgets share the same colors.
+    // Leemos el tema actual una sola vez para reutilizar sus colores y textos.
     final ThemeData theme = Theme.of(context);
 
-    // The shell stays intentionally narrow to keep the important action visible
-    // without forcing the user to scan a very wide layout.
+    // Leemos la extension personalizada con colores de paneles y fondo.
+    final SenderSurfacePalette surfacePalette =
+        theme.extension<SenderSurfacePalette>()!;
+
+    // El contenedor central se mantiene estrecho para priorizar el boton y el
+    // estado importante sin obligarte a recorrer demasiado la vista.
     return Scaffold(
       body: DecoratedBox(
         decoration: BoxDecoration(
@@ -34,8 +45,8 @@ class AppShell extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: <Color>[
               theme.scaffoldBackgroundColor,
-              const Color(0xFFD7DDD8),
-              const Color(0xFFE7E2D8),
+              surfacePalette.headerGradientSecondary,
+              surfacePalette.headerGradientTertiary,
             ],
           ),
         ),
@@ -48,23 +59,47 @@ class AppShell extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF8F4).withValues(alpha: 0.82),
+                    color: surfacePalette.panelColor,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
-                    boxShadow: const <BoxShadow>[
+                    border: Border.all(
+                      color: theme.colorScheme.outline.withValues(alpha: 0.12),
+                    ),
+                    boxShadow: <BoxShadow>[
                       BoxShadow(
-                        color: Color(0x10000000),
+                        color: surfacePalette.shadowColor,
                         blurRadius: 24,
-                        offset: Offset(0, 10),
+                        offset: const Offset(0, 10),
                       ),
                     ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(title, style: theme.textTheme.headlineMedium),
-                      const SizedBox(height: 6),
-                      Text(subtitle, style: theme.textTheme.bodyLarge),
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(title, style: theme.textTheme.headlineMedium),
+                                const SizedBox(height: 6),
+                                Text(subtitle, style: theme.textTheme.bodyLarge),
+                              ],
+                            ),
+                          ),
+                          IconButton.filledTonal(
+                            onPressed: themeController.toggleTheme,
+                            tooltip: themeController.isDarkMode
+                                ? 'Cambiar a tema claro'
+                                : 'Cambiar a tema oscuro',
+                            icon: Icon(
+                              themeController.isDarkMode
+                                  ? Icons.light_mode_rounded
+                                  : Icons.dark_mode_rounded,
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 18),
                       child,
                     ],

@@ -1,28 +1,39 @@
 import 'package:flutter/material.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/theme/theme_controller.dart';
 import '../../shared/widgets/app_shell.dart';
 import 'sender_controller.dart';
 import 'widgets/event_form.dart';
 import 'widgets/preset_buttons.dart';
 import 'widgets/response_panel.dart';
 
-/// Renders the single-screen sender workflow for phase 1.
+/// Renderiza el flujo principal de envio para la fase actual.
 class SenderPage extends StatelessWidget {
-  /// Creates the sender page with its bound controller.
-  const SenderPage({super.key, required this.controller});
+  /// Crea la pagina del sender enlazada a sus controladores.
+  const SenderPage({
+    super.key,
+    required this.controller,
+    required this.themeController,
+  });
 
-  /// Controller that owns the form and request state.
+  /// Controlador que contiene el estado del formulario y la respuesta.
   final SenderController controller;
+
+  /// Controlador que alterna entre tema claro y oscuro.
+  final ThemeController themeController;
 
   @override
   Widget build(BuildContext context) {
+    // Escuchamos el controlador para redibujar la pantalla cuando cambia el
+    // payload, el loading o la respuesta del backend.
     return ListenableBuilder(
       listenable: controller,
       builder: (BuildContext context, Widget? child) {
         return AppShell(
           title: 'Sender API',
           subtitle: 'Un clic para enviar la senal por defecto a tu alarma.',
+          themeController: themeController,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -47,7 +58,7 @@ class SenderPage extends StatelessWidget {
   }
 }
 
-/// Highlights the active endpoint used by the current platform.
+/// Muestra el endpoint activo segun la plataforma actual.
 class _EndpointBanner extends StatelessWidget {
   const _EndpointBanner({
     required this.endpoint,

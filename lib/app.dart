@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
 import 'features/sender/sender_api_client.dart';
 import 'features/sender/sender_controller.dart';
 import 'features/sender/sender_page.dart';
 
-/// Configures the root Material app and injects the sender controller.
+/// Configura la app raiz e inyecta los controladores principales.
 class SenderApp extends StatefulWidget {
-  /// Creates the application root.
+  /// Crea la raiz de la aplicacion.
   const SenderApp({super.key});
 
   @override
@@ -15,27 +16,46 @@ class SenderApp extends StatefulWidget {
 }
 
 class _SenderAppState extends State<SenderApp> {
-  late final SenderController _controller;
+  late final SenderController _senderController;
+  late final ThemeController _themeController;
 
   @override
   void initState() {
     super.initState();
-    _controller = SenderController(apiClient: SenderApiClient());
+
+    // Creamos el controlador de envio una sola vez para conservar el estado.
+    _senderController = SenderController(apiClient: SenderApiClient());
+
+    // Creamos el controlador visual que alterna entre claro y oscuro.
+    _themeController = ThemeController();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    // Liberamos ambos controladores cuando la app se destruye.
+    _senderController.dispose();
+    _themeController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Sender API',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      home: SenderPage(controller: _controller),
+    // Escuchamos cambios de tema para reconstruir `MaterialApp`.
+    return ListenableBuilder(
+      listenable: _themeController,
+      builder: (BuildContext context, Widget? child) {
+        return MaterialApp(
+          title: 'Sender API',
+          debugShowCheckedModeBanner: false,
+          themeMode: _themeController.themeMode,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          home: SenderPage(
+            controller: _senderController,
+            themeController: _themeController,
+          ),
+        );
+      },
     );
   }
 }
