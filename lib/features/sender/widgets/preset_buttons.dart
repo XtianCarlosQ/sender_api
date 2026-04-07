@@ -15,10 +15,10 @@ class PresetButtons extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return Wrap(
       spacing: 12,
-      runSpacing: 12,
+      runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: <Widget>[
-        Text('Presets rapidos', style: theme.textTheme.titleMedium),
+        Text('Presets', style: theme.textTheme.titleMedium),
         OutlinedButton.icon(
           onPressed: controller.applyUrgentPreset,
           icon: const Icon(Icons.warning_amber_rounded),

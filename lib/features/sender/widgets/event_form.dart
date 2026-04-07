@@ -42,62 +42,99 @@ class _EventFormState extends State<EventForm> {
 
   @override
   Widget build(BuildContext context) {
+    // We read the theme once to keep typography and colors consistent.
     final ThemeData theme = Theme.of(context);
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Enviar evento', style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(
-              'Completa el payload esperado por alarma-api y envia una prueba directa al endpoint /events.',
-              style: theme.textTheme.bodyMedium,
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('Senal rapida', style: theme.textTheme.titleLarge),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Payload por defecto listo. Solo pulsa el boton.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: widget.controller.toggleAdvancedEditor,
+                  child: Text(
+                    widget.controller.isAdvancedEditorVisible
+                        ? 'Ocultar detalle'
+                        : 'Editar payload',
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 24),
-            TextField(
-              controller: _eventTypeController,
-              onChanged: widget.controller.updateEventType,
-              textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(
-                labelText: 'event_type',
-                hintText: 'manual_trigger',
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primary.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Text(
+                'event_type=${widget.controller.eventType} | '
+                'message=${widget.controller.message} | '
+                'alarm_type=${widget.controller.alarmType.apiValue}',
+                style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'Consolas'),
               ),
             ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _messageController,
-              onChanged: widget.controller.updateMessage,
-              keyboardType: TextInputType.multiline,
-              maxLines: 4,
-              minLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'message',
-                hintText: 'Prueba desde Sender API',
+            if (widget.controller.isAdvancedEditorVisible) ...<Widget>[
+              const SizedBox(height: 14),
+              TextField(
+                controller: _eventTypeController,
+                onChanged: widget.controller.updateEventType,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(
+                  labelText: 'event_type',
+                  hintText: 'slot_available',
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            DropdownButtonFormField<AlarmType>(
-              initialValue: widget.controller.alarmType,
-              items: AlarmType.values
-                  .map(
-                    (AlarmType alarmType) => DropdownMenuItem<AlarmType>(
-                      value: alarmType,
-                      child: Text('${alarmType.label} (${alarmType.apiValue})'),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (AlarmType? value) {
-                if (value != null) {
-                  widget.controller.updateAlarmType(value);
-                }
-              },
-              decoration: const InputDecoration(labelText: 'alarm_type'),
-            ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _messageController,
+                onChanged: widget.controller.updateMessage,
+                keyboardType: TextInputType.multiline,
+                maxLines: 2,
+                minLines: 1,
+                decoration: const InputDecoration(
+                  labelText: 'message',
+                  hintText: 'Cupo disponible',
+                ),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<AlarmType>(
+                initialValue: widget.controller.alarmType,
+                items: AlarmType.values
+                    .map(
+                      (AlarmType alarmType) => DropdownMenuItem<AlarmType>(
+                        value: alarmType,
+                        child: Text('${alarmType.label} (${alarmType.apiValue})'),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (AlarmType? value) {
+                  if (value != null) {
+                    widget.controller.updateAlarmType(value);
+                  }
+                },
+                decoration: const InputDecoration(labelText: 'alarm_type'),
+              ),
+            ],
             if (widget.controller.validationMessage != null) ...<Widget>[
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               Text(
                 widget.controller.validationMessage!,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -106,7 +143,7 @@ class _EventFormState extends State<EventForm> {
                 ),
               ),
             ],
-            const SizedBox(height: 24),
+            const SizedBox(height: 14),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
@@ -119,8 +156,8 @@ class _EventFormState extends State<EventForm> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.send_rounded),
-                label: Text(widget.controller.isLoading ? 'Enviando...' : 'Enviar evento'),
+                    : const Icon(Icons.notifications_active_rounded),
+                label: Text(widget.controller.isLoading ? 'Enviando...' : 'Enviar senal'),
               ),
             ),
           ],
@@ -129,7 +166,7 @@ class _EventFormState extends State<EventForm> {
     );
   }
 
-  /// Keeps visible text fields aligned with preset-driven controller changes.
+  /// Keeps visible text fields aligned with controller changes.
   void _syncControllerValue(TextEditingController textController, String value) {
     if (textController.text == value) {
       return;

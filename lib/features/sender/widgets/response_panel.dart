@@ -24,20 +24,15 @@ class ResponsePanel extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text('Respuesta', style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(
-              'Aqui se muestran el estado HTTP, el body recibido y los errores de red del ultimo intento.',
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 12,
-              runSpacing: 12,
+              runSpacing: 8,
               children: <Widget>[
                 _StateChip(
                   label: 'Estado',
@@ -45,28 +40,28 @@ class ResponsePanel extends StatelessWidget {
                   color: theme.colorScheme.secondary,
                 ),
                 _StateChip(
-                  label: 'Status code',
+                  label: 'Status',
                   value: response?.statusCode?.toString() ?? '--',
                   color: tone,
                 ),
               ],
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
             _ResponseSection(
               title: 'Body',
               content: response?.body.isNotEmpty == true
                   ? response!.body
-                  : 'Sin body todavia. Envia un evento para ver la respuesta del backend.',
+                  : 'Sin body todavia.',
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             _ResponseSection(
               title: 'Errores',
               content: response?.errorMessage ?? 'Sin errores de transporte.',
               tone: response?.hasError == true ? theme.colorScheme.error : null,
             ),
-            if (response?.isCorsError == true) ...<Widget>[
-              const SizedBox(height: 16),
-              _CorsHint(theme: theme),
+            if (response?.isWebBridgeError == true || response?.isCorsError == true) ...<Widget>[
+              const SizedBox(height: 12),
+              _BridgeHint(theme: theme),
             ],
           ],
         ),
@@ -75,9 +70,9 @@ class ResponsePanel extends StatelessWidget {
   }
 }
 
-/// Gives the learner a focused explanation when the browser blocks CORS.
-class _CorsHint extends StatelessWidget {
-  const _CorsHint({required this.theme});
+/// Gives the learner a focused explanation when the web helper is missing.
+class _BridgeHint extends StatelessWidget {
+  const _BridgeHint({required this.theme});
 
   final ThemeData theme;
 
@@ -94,10 +89,8 @@ class _CorsHint extends StatelessWidget {
         ),
       ),
       child: Text(
-        'Tip de debugging: el endpoint funciona desde PowerShell porque alli no '
-        'existe la politica Same-Origin del navegador. Para que Flutter web '
-        'pueda enviar el POST, alarma-api debe devolver Access-Control-Allow-Origin '
-        'para el origen de la app y aceptar el preflight OPTIONS.',
+        'Modo web: antes de pulsar el boton inicia `python tools/sender_bridge.py`. '
+        'Ese puente local recibe el JSON desde el navegador y lo reenvia a alarma-api.',
         style: theme.textTheme.bodyMedium,
       ),
     );
@@ -163,11 +156,11 @@ class _ResponseSection extends StatelessWidget {
         const SizedBox(height: 8),
         Container(
           width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 92),
-          padding: const EdgeInsets.all(16),
+          constraints: const BoxConstraints(minHeight: 68),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.82),
-            borderRadius: BorderRadius.circular(18),
+            color: const Color(0xFFF6F4EF),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: (tone ?? theme.colorScheme.primary).withValues(alpha: 0.12),
             ),

@@ -14,19 +14,21 @@ Aplicacion emisora en Flutter para enviar eventos a `alarma-api` desde una sola 
 - Dart `3.11.4`
 - Dependencia inicial: `http`
 
-## Payload esperado
+## Payload por defecto
+
+La app arranca con este payload cargado para que solo tengas que pulsar el boton:
 
 ```json
 {
-  "event_type": "string",
-  "message": "string",
-  "alarm_type": "soft | urgent"
+  "event_type": "slot_available",
+  "message": "Cupo disponible",
+  "alarm_type": "soft"
 }
 ```
 
-## Endpoint actual
+## Endpoint remoto real
 
-- Base URL fija: `https://alarma-api.onrender.com`
+- Base URL: `https://alarma-api.onrender.com`
 - Endpoint: `POST /events`
 
 ## Arquitectura minima
@@ -34,37 +36,46 @@ Aplicacion emisora en Flutter para enviar eventos a `alarma-api` desde una sola 
 - `lib/core`: configuracion y tema base.
 - `lib/features/sender`: pantalla, controlador, modelos y cliente HTTP.
 - `lib/shared`: shell visual reutilizable.
+- `tools/sender_bridge.py`: puente local para que Flutter web pueda reenviar el JSON al backend sin tocar tu app alarma.
 
-## Fase 1 implementada
+## Como probar la app sender
 
-- Formulario con `event_type`, `message` y `alarm_type`.
-- Boton para enviar evento.
-- Presets `Urgente` y `Suave`.
-- Panel con `loading`, `status code`, `body` y errores.
-- Endpoint fijo en `lib/core/config/app_config.dart`.
+### Opcion recomendada para web local
 
-## Siguientes fases
+1. Abre una terminal en `C:\PROYECTOS\Sender_API`
+2. Inicia el puente local:
 
-El roadmap detallado vive en `docs/ROADMAP.md`.
+```bash
+python tools/sender_bridge.py
+```
+
+3. En otra terminal, inicia la app web:
+
+```bash
+flutter run -d chrome
+```
+
+4. Espera a que Flutter abra Chrome con una URL local.
+5. Pulsa `Enviar senal`.
+
+### Opcion recomendada para Windows
+
+```bash
+flutter run -d windows
+```
+
+En Windows no necesitas el puente local porque la app no corre dentro del navegador.
 
 ## Comandos utiles
 
 ```bash
 flutter pub get
-flutter run -d chrome
-flutter test
 flutter analyze
+flutter test
 ```
 
-## Nota operativa
+## Documentacion complementaria
 
-Si `alarma-api` responde `503` o hay bloqueo de `CORS`, la UI seguira funcionando pero el envio real dependera de que Render reactive el servicio y permita solicitudes desde web.
-
-## Hallazgo importante de debugging web
-
-- El endpoint `POST https://alarma-api.onrender.com/events` funciona desde PowerShell.
-- El mismo endpoint falla desde navegador por `CORS`, no por el payload.
-- El preflight `OPTIONS` responde `400 Disallowed CORS origin` para el origen local de la app web.
-- Conclusión: la app web no estaba mal en el contrato JSON; el bloqueo real viene del backend para navegador.
-
-Consulta tambien `docs/WEB_CORS_DEBUG.md`.
+- Guia de ejecucion: `docs/RUN_SENDER.md`
+- Roadmap: `docs/ROADMAP.md`
+- Caso tecnico web/CORS: `docs/WEB_CORS_DEBUG.md`

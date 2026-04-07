@@ -55,11 +55,7 @@ class SenderPayload {
 /// Stores the latest response or failure returned by the backend.
 class SenderResponse {
   /// Creates a response snapshot for the UI state.
-  const SenderResponse({
-    this.statusCode,
-    this.body = '',
-    this.errorMessage,
-  });
+  const SenderResponse({this.statusCode, this.body = '', this.errorMessage});
 
   /// HTTP status code, when a server response exists.
   final int? statusCode;
@@ -75,8 +71,11 @@ class SenderResponse {
 
   /// Helps the UI explain that the failure happened in the browser security layer.
   bool get isCorsError {
-    // If the current error text mentions CORS, we know the browser blocked the
-    // request before the API could answer the POST normally.
     return (errorMessage ?? '').toLowerCase().contains('cors');
+  }
+
+  /// Helps the UI show a more precise note when the local web bridge is absent.
+  bool get isWebBridgeError {
+    return (errorMessage ?? '').toLowerCase().contains('puente local web');
   }
 }

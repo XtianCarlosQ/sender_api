@@ -22,17 +22,22 @@ class SenderPage extends StatelessWidget {
       builder: (BuildContext context, Widget? child) {
         return AppShell(
           title: 'Sender API',
-          subtitle:
-              'Emite eventos hacia alarma-api desde una base Flutter lista para web, Windows y Android.',
+          subtitle: 'Un clic para enviar la senal por defecto a tu alarma.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              _EndpointBanner(endpoint: AppConfig.eventsUri.toString()),
-              const SizedBox(height: 20),
-              PresetButtons(controller: controller),
-              const SizedBox(height: 20),
+              _EndpointBanner(
+                endpoint: AppConfig.activeEventsUri.toString(),
+                remoteEndpoint: AppConfig.remoteEventsUri.toString(),
+                usesLocalBridge: AppConfig.usesLocalWebBridge,
+              ),
+              const SizedBox(height: 12),
               EventForm(controller: controller),
-              const SizedBox(height: 20),
+              if (controller.isAdvancedEditorVisible) ...<Widget>[
+                const SizedBox(height: 12),
+                PresetButtons(controller: controller),
+              ],
+              const SizedBox(height: 12),
               ResponsePanel(controller: controller),
             ],
           ),
@@ -42,37 +47,36 @@ class SenderPage extends StatelessWidget {
   }
 }
 
-/// Highlights the fixed backend endpoint used in phase 1.
+/// Highlights the active endpoint used by the current platform.
 class _EndpointBanner extends StatelessWidget {
-  const _EndpointBanner({required this.endpoint});
+  const _EndpointBanner({
+    required this.endpoint,
+    required this.remoteEndpoint,
+    required this.usesLocalBridge,
+  });
 
   final String endpoint;
+  final String remoteEndpoint;
+  final bool usesLocalBridge;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: theme.colorScheme.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        color: theme.colorScheme.primary.withValues(alpha: 0.06),
         border: Border.all(
           color: theme.colorScheme.primary.withValues(alpha: 0.12),
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text('Backend fijo', style: theme.textTheme.titleMedium),
-          const SizedBox(height: 6),
-          SelectableText(
-            endpoint,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontFamily: 'Consolas',
-            ),
-          ),
-        ],
+      child: Text(
+        usesLocalBridge
+            ? 'Web -> puente local: $endpoint -> remoto final: $remoteEndpoint'
+            : 'Remoto: $endpoint',
+        style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'Consolas'),
       ),
     );
   }

@@ -4,28 +4,29 @@ import 'package:flutter/material.dart';
 abstract final class AppTheme {
   /// Returns the default light theme for web, desktop, and mobile.
   static ThemeData light() {
-    const Color surface = Color.fromARGB(255, 194, 192, 187);
-    const Color surfaceHigh = Color.fromARGB(255, 183, 196, 194);
-    const Color ink = Color(0xFF12343B);
-    const Color teal = Color(0xFF006A6A);
-    const Color cyan = Color(0xFF2EC4C7);
-    const Color accent = Color(0xFF0C7D81);
+    // The previous palette was too luminous, so this version keeps a calmer,
+    // lower-contrast light theme with darker neutrals and less white glare.
+    const Color surface = Color(0xFFE2E0DA);
+    const Color surfaceHigh = Color(0xFFF0EEE8);
+    const Color ink = Color(0xFF183038);
+    const Color teal = Color(0xFF21545A);
+    const Color cyan = Color(0xFF5E949A);
+    const Color accent = Color(0xFF3A6C73);
 
-    final ColorScheme colorScheme =
-        ColorScheme.fromSeed(
-          seedColor: teal,
-          brightness: Brightness.light,
-          primary: teal,
-          secondary: cyan,
-          surface: surfaceHigh,
-        ).copyWith(
-          primary: teal,
-          secondary: cyan,
-          tertiary: accent,
-          surface: surfaceHigh,
-          onSurface: ink,
-          error: const Color(0xFFB3261E),
-        );
+    final ColorScheme colorScheme = ColorScheme.fromSeed(
+      seedColor: teal,
+      brightness: Brightness.light,
+      primary: teal,
+      secondary: cyan,
+      surface: surfaceHigh,
+    ).copyWith(
+      primary: teal,
+      secondary: cyan,
+      tertiary: accent,
+      surface: surfaceHigh,
+      onSurface: ink,
+      error: const Color(0xFF9F3A32),
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -40,69 +41,54 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white.withValues(alpha: 0.84),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
+        fillColor: const Color(0xFFF6F4EF),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: teal.withValues(alpha: 0.14)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: teal.withValues(alpha: 0.14)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: cyan, width: 1.4),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: cyan, width: 1.2),
         ),
       ),
       cardTheme: CardThemeData(
-        color: Colors.white.withValues(alpha: 0.72),
+        color: const Color(0xFFFBF9F4).withValues(alpha: 0.90),
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         margin: EdgeInsets.zero,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: teal,
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: teal,
-          side: BorderSide(color: teal.withValues(alpha: 0.3)),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
+          side: BorderSide(color: teal.withValues(alpha: 0.24)),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       textTheme: const TextTheme(
         headlineMedium: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w700,
-          color: ink,
-          letterSpacing: -0.8,
-        ),
-        titleLarge: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: ink,
+          letterSpacing: -0.4,
         ),
-        titleMedium: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: ink,
-        ),
-        bodyLarge: TextStyle(fontSize: 16, height: 1.5, color: ink),
-        bodyMedium: TextStyle(fontSize: 14, height: 1.45, color: ink),
+        titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ink),
+        titleMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: ink),
+        bodyLarge: TextStyle(fontSize: 14, height: 1.4, color: ink),
+        bodyMedium: TextStyle(fontSize: 13, height: 1.35, color: ink),
       ),
     );
   }

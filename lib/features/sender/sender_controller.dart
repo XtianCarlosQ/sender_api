@@ -10,12 +10,15 @@ class SenderController extends ChangeNotifier {
 
   final SenderApiClient _apiClient;
 
-  String _eventType = 'manual_trigger';
-  String _message = '';
+  // The app starts with the exact payload you asked for so pressing the button
+  // immediately sends the default alarm signal without extra edits.
+  String _eventType = 'slot_available';
+  String _message = 'Cupo disponible';
   AlarmType _alarmType = AlarmType.soft;
   bool _isLoading = false;
   SenderResponse? _latestResponse;
   String? _validationMessage;
+  bool _isAdvancedEditorVisible = false;
 
   /// Current event type written in the form.
   String get eventType => _eventType;
@@ -35,6 +38,9 @@ class SenderController extends ChangeNotifier {
   /// Latest validation error detected before sending.
   String? get validationMessage => _validationMessage;
 
+  /// Indicates whether the optional advanced editor is visible.
+  bool get isAdvancedEditorVisible => _isAdvancedEditorVisible;
+
   /// Updates the event type field and clears previous validation errors.
   void updateEventType(String value) {
     _eventType = value;
@@ -53,25 +59,27 @@ class SenderController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Applies the urgent preset while keeping the message editable.
+  /// Applies the urgent preset while keeping the payload easy to understand.
   void applyUrgentPreset() {
-    _eventType = 'manual_trigger';
+    _eventType = 'slot_available';
     _alarmType = AlarmType.urgent;
-    if (_message.trim().isEmpty) {
-      _message = 'Evento urgente enviado desde Sender API.';
-    }
+    _message = 'Cupo disponible';
     _clearValidation(notify: false);
     notifyListeners();
   }
 
-  /// Applies the soft preset while keeping the message editable.
+  /// Applies the soft preset and restores the default learning payload.
   void applySoftPreset() {
-    _eventType = 'manual_trigger';
+    _eventType = 'slot_available';
     _alarmType = AlarmType.soft;
-    if (_message.trim().isEmpty) {
-      _message = 'Evento suave enviado desde Sender API.';
-    }
+    _message = 'Cupo disponible';
     _clearValidation(notify: false);
+    notifyListeners();
+  }
+
+  /// Shows or hides the advanced payload editor.
+  void toggleAdvancedEditor() {
+    _isAdvancedEditorVisible = !_isAdvancedEditorVisible;
     notifyListeners();
   }
 
@@ -111,6 +119,7 @@ class SenderController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Checks that the required payload fields are ready to be serialized.
   String? _validate() {
     if (_eventType.trim().isEmpty) {
       return 'El campo event_type es obligatorio.';
@@ -121,6 +130,7 @@ class SenderController extends ChangeNotifier {
     return null;
   }
 
+  /// Clears any previous validation error and optionally refreshes the UI.
   void _clearValidation({bool notify = true}) {
     if (_validationMessage == null) {
       return;

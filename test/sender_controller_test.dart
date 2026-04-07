@@ -22,7 +22,17 @@ class FakeSenderApiClient extends SenderApiClient {
 
 void main() {
   group('SenderController', () {
-    test('applies urgent preset and sets urgent alarm type', () {
+    test('starts with the requested default payload', () {
+      final SenderController controller = SenderController(
+        apiClient: FakeSenderApiClient(const SenderResponse(statusCode: 200)),
+      );
+
+      expect(controller.eventType, 'slot_available');
+      expect(controller.message, 'Cupo disponible');
+      expect(controller.alarmType, AlarmType.soft);
+    });
+
+    test('applies urgent preset and keeps the requested event type', () {
       final SenderController controller = SenderController(
         apiClient: FakeSenderApiClient(const SenderResponse(statusCode: 200)),
       );
@@ -30,8 +40,8 @@ void main() {
       controller.applyUrgentPreset();
 
       expect(controller.alarmType, AlarmType.urgent);
-      expect(controller.eventType, 'manual_trigger');
-      expect(controller.message, isNotEmpty);
+      expect(controller.eventType, 'slot_available');
+      expect(controller.message, 'Cupo disponible');
     });
 
     test('blocks submission when required fields are missing', () async {
@@ -54,8 +64,8 @@ void main() {
         ),
       );
 
-      controller.updateEventType('manual_trigger');
-      controller.updateMessage('Prueba automatizada');
+      controller.updateEventType('slot_available');
+      controller.updateMessage('Cupo disponible');
       await controller.sendEvent();
 
       expect(controller.validationMessage, isNull);
