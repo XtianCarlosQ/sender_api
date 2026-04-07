@@ -160,20 +160,65 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: colorScheme.primary,
-          foregroundColor: foregroundOnPrimaryButton,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          side: BorderSide(color: neonSoftColor.withValues(alpha: 0.55)),
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith<Color>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered)) {
+                return neonGlowColor;
+              }
+              return colorScheme.primary;
+            },
+          ),
+          foregroundColor: WidgetStateProperty.all<Color>(foregroundOnPrimaryButton),
+          padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+            const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          ),
+          shape: WidgetStateProperty.all<OutlinedBorder>(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          side: WidgetStateProperty.all<BorderSide>(
+            BorderSide(color: neonSoftColor.withValues(alpha: 0.55)),
+          ),
+          elevation: WidgetStateProperty.resolveWith<double>(
+            (Set<WidgetState> states) => states.contains(WidgetState.hovered) ? 10 : 0,
+          ),
+          shadowColor: WidgetStateProperty.all<Color>(neonGlowColor.withValues(alpha: 0.45)),
+          overlayColor: WidgetStateProperty.all<Color>(neonSoftColor.withValues(alpha: 0.12)),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: colorScheme.secondary,
-          side: BorderSide(color: panelBorderColor.withValues(alpha: 0.55)),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        style: ButtonStyle(
+          foregroundColor: WidgetStateProperty.resolveWith<Color>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered)) {
+                return neonSoftColor;
+              }
+              return colorScheme.secondary;
+            },
+          ),
+          side: WidgetStateProperty.resolveWith<BorderSide>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered)) {
+                return BorderSide(color: neonSoftColor.withValues(alpha: 0.9));
+              }
+              return BorderSide(color: panelBorderColor.withValues(alpha: 0.55));
+            },
+          ),
+          padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          ),
+          shape: WidgetStateProperty.all<OutlinedBorder>(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          overlayColor: WidgetStateProperty.all<Color>(neonSoftColor.withValues(alpha: 0.10)),
+          backgroundColor: WidgetStateProperty.resolveWith<Color>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered)) {
+                return panelBorderColor.withValues(alpha: 0.10);
+              }
+              return Colors.transparent;
+            },
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(

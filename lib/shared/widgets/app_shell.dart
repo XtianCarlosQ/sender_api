@@ -4,9 +4,9 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_controller.dart';
 import 'hover_glass_panel.dart';
 
-/// Proporciona la envoltura visual compartida por la interfaz principal.
+/// Proporciona el fondo, la cabecera y la estructura base de la pantalla.
 class AppShell extends StatelessWidget {
-  /// Crea la estructura general con cabecera compacta y contenedor principal.
+  /// Crea la estructura general con fondo ambientado y cabecera flotante.
   const AppShell({
     super.key,
     required this.title,
@@ -35,8 +35,6 @@ class AppShell extends StatelessWidget {
     // Leemos la extension personalizada con colores de paneles y brillos.
     final SenderSurfacePalette palette = theme.extension<SenderSurfacePalette>()!;
 
-    // El contenedor central se mantiene estrecho para priorizar el boton y el
-    // estado importante sin obligarte a recorrer demasiado la vista.
     return Scaffold(
       body: Stack(
         children: <Widget>[
@@ -67,39 +65,42 @@ class AppShell extends StatelessWidget {
           Positioned(
             bottom: -70,
             right: 40,
-            child: _GlowOrb(color: palette.neonGlowColor.withValues(alpha: 0.7), size: 180),
+            child: _GlowOrb(
+              color: palette.neonGlowColor.withValues(alpha: 0.7),
+              size: 180,
+            ),
           ),
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 600),
-                child: HoverGlassPanel(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: palette.panelColor,
-                      borderRadius: BorderRadius.circular(28),
-                      border: Border.all(
-                        color: palette.panelBorderColor.withValues(alpha: 0.72),
-                      ),
-                      boxShadow: <BoxShadow>[
-                        BoxShadow(
-                          color: palette.shadowColor,
-                          blurRadius: 30,
-                          spreadRadius: 2,
+                  constraints: const BoxConstraints(maxWidth: 1120),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      HoverGlassPanel(
+                        padding: const EdgeInsets.all(18),
+                        decoration: BoxDecoration(
+                          color: palette.panelColor,
+                          borderRadius: BorderRadius.circular(28),
+                          border: Border.all(
+                            color: palette.panelBorderColor.withValues(alpha: 0.72),
+                          ),
+                          boxShadow: <BoxShadow>[
+                            BoxShadow(
+                              color: palette.shadowColor,
+                              blurRadius: 30,
+                              spreadRadius: 2,
+                            ),
+                            BoxShadow(
+                              color: palette.neonGlowColor.withValues(alpha: 0.16),
+                              blurRadius: 48,
+                              spreadRadius: 1,
+                            ),
+                          ],
                         ),
-                        BoxShadow(
-                          color: palette.neonGlowColor.withValues(alpha: 0.16),
-                          blurRadius: 48,
-                          spreadRadius: 1,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Row(
+                        child: Row(
                           children: <Widget>[
                             Expanded(
                               child: Column(
@@ -137,10 +138,10 @@ class AppShell extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 18),
-                        child,
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 16),
+                      child,
+                    ],
                   ),
                 ),
               ),

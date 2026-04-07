@@ -35,23 +35,43 @@ class SenderPage extends StatelessWidget {
           title: 'Sender API',
           subtitle: 'Un clic para enviar la senal por defecto a tu alarma.',
           themeController: themeController,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              _EndpointBanner(
-                endpoint: AppConfig.activeEventsUri.toString(),
-                remoteEndpoint: AppConfig.remoteEventsUri.toString(),
-                usesLocalBridge: AppConfig.usesLocalWebBridge,
-              ),
-              const SizedBox(height: 12),
-              EventForm(controller: controller),
-              if (controller.isAdvancedEditorVisible) ...<Widget>[
-                const SizedBox(height: 12),
-                PresetButtons(controller: controller),
-              ],
-              const SizedBox(height: 12),
-              ResponsePanel(controller: controller),
-            ],
+          child: LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              // En pantallas anchas distribuimos las cards en varias columnas.
+              final bool isWide = constraints.maxWidth >= 920;
+              final bool isMedium = constraints.maxWidth >= 640;
+
+              final double availableWidth = constraints.maxWidth;
+              final double wideCardWidth = (availableWidth - 12) / 2;
+
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: <Widget>[
+                  SizedBox(
+                    width: availableWidth,
+                    child: _EndpointBanner(
+                      endpoint: AppConfig.activeEventsUri.toString(),
+                      remoteEndpoint: AppConfig.remoteEventsUri.toString(),
+                      usesLocalBridge: AppConfig.usesLocalWebBridge,
+                    ),
+                  ),
+                  SizedBox(
+                    width: isWide ? wideCardWidth : availableWidth,
+                    child: EventForm(controller: controller),
+                  ),
+                  SizedBox(
+                    width: isWide ? wideCardWidth : availableWidth,
+                    child: ResponsePanel(controller: controller),
+                  ),
+                  if (controller.isAdvancedEditorVisible)
+                    SizedBox(
+                      width: isMedium ? availableWidth : availableWidth,
+                      child: PresetButtons(controller: controller),
+                    ),
+                ],
+              );
+            },
           ),
         );
       },
