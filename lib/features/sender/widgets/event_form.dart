@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/hover_glass_panel.dart';
 import '../sender_controller.dart';
 import '../sender_models.dart';
 
@@ -47,10 +48,11 @@ class _EventFormState extends State<EventForm> {
     final ThemeData theme = Theme.of(context);
     final SenderSurfacePalette palette = theme.extension<SenderSurfacePalette>()!;
 
-    return Container(
+    return HoverGlassPanel(
       decoration: _decoracionGlass(palette),
+      padding: const EdgeInsets.all(18),
       child: Padding(
-        padding: const EdgeInsets.all(18),
+        padding: EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[

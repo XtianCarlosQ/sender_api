@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 
 /// Construye los temas visuales usados por la interfaz.
 abstract final class AppTheme {
-  /// Devuelve el tema claro con azul fuerte, vidrio suave y acentos neon.
+  /// Devuelve el tema claro con vidrio luminoso y azul puro protagonista.
   static ThemeData light() {
-    const Color surface = Color(0xFF07111F);
-    const Color surfaceHigh = Color(0xFF0D1B33);
-    const Color ink = Color(0xFFE8F4FF);
-    const Color primaryBlue = Color(0xFF0D6EFD);
-    const Color electricBlue = Color(0xFF3ABEFF);
-    const Color accentBlue = Color(0xFF6EE7FF);
+    const Color surface = Color(0xFFF1F7FF);
+    const Color surfaceHigh = Color(0xFFE4F0FF);
+    const Color ink = Color(0xFF0B1B35);
+    const Color primaryBlue = Color(0xFF005CFF);
+    const Color electricBlue = Color(0xFF0A84FF);
+    const Color accentBlue = Color(0xFF46C2FF);
 
     final ColorScheme colorScheme = ColorScheme.fromSeed(
       seedColor: primaryBlue,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       primary: primaryBlue,
       secondary: electricBlue,
       surface: surfaceHigh,
@@ -23,26 +23,26 @@ abstract final class AppTheme {
       tertiary: accentBlue,
       surface: surfaceHigh,
       onSurface: ink,
-      error: const Color(0xFFFF7A7A),
-      outline: const Color(0xFF3B82F6),
+      error: const Color(0xFFD94A4A),
+      outline: const Color(0xFF60A5FA),
     );
 
     return _baseTheme(
       colorScheme: colorScheme,
       scaffoldBackgroundColor: surface,
-      panelColor: const Color(0xAA0A1A31),
-      inputFillColor: const Color(0xCC0C2140),
-      cardColor: const Color(0xB30B1D38),
-      headerGradientSecondary: const Color(0xFF07172B),
-      headerGradientTertiary: const Color(0xFF020813),
+      panelColor: const Color(0xBFFFFFFF),
+      inputFillColor: const Color(0xD9F4F8FF),
+      cardColor: const Color(0xB3FFFFFF),
+      headerGradientSecondary: const Color(0xFFD7EBFF),
+      headerGradientTertiary: const Color(0xFFF9FBFF),
       foregroundOnPrimaryButton: Colors.white,
-      shadowColor: const Color(0x550051FF),
+      shadowColor: const Color(0x22005CFF),
       textColor: ink,
-      panelBorderColor: const Color(0x803ABEFF),
-      neonGlowColor: const Color(0xFF39B8FF),
-      neonSoftColor: const Color(0xFF7BE7FF),
-      chipColor: const Color(0x990A2447),
-      codePanelColor: const Color(0xD90A1830),
+      panelBorderColor: const Color(0x800A84FF),
+      neonGlowColor: const Color(0xFF0A84FF),
+      neonSoftColor: const Color(0xFF67D4FF),
+      chipColor: const Color(0xBFEAF4FF),
+      codePanelColor: const Color(0xD9EEF6FF),
     );
   }
 
@@ -51,9 +51,9 @@ abstract final class AppTheme {
     const Color surface = Color(0xFF040B16);
     const Color surfaceHigh = Color(0xFF0A1426);
     const Color ink = Color(0xFFEAF7FF);
-    const Color primaryBlue = Color(0xFF1188FF);
-    const Color electricBlue = Color(0xFF3FD0FF);
-    const Color accentBlue = Color(0xFF79F3FF);
+    const Color primaryBlue = Color(0xFF006CFF);
+    const Color electricBlue = Color(0xFF1EA7FF);
+    const Color accentBlue = Color(0xFF6EDDFF);
 
     final ColorScheme colorScheme = ColorScheme.fromSeed(
       seedColor: primaryBlue,

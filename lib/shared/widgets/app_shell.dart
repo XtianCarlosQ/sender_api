@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_controller.dart';
+import 'hover_glass_panel.dart';
 
 /// Proporciona la envoltura visual compartida por la interfaz principal.
 class AppShell extends StatelessWidget {
@@ -74,7 +75,7 @@ class AppShell extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 600),
-                  child: Container(
+                child: HoverGlassPanel(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: palette.panelColor,

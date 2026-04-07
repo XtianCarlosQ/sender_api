@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../shared/widgets/app_shell.dart';
+import '../../shared/widgets/hover_glass_panel.dart';
 import 'sender_controller.dart';
 import 'widgets/event_form.dart';
 import 'widgets/preset_buttons.dart';
@@ -75,9 +76,7 @@ class _EndpointBanner extends StatelessWidget {
     // Leemos el tema para reutilizar su paleta actual.
     final ThemeData theme = Theme.of(context);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    return HoverGlassPanel(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: theme.colorScheme.primary.withValues(alpha: 0.08),
@@ -91,13 +90,17 @@ class _EndpointBanner extends StatelessWidget {
           ),
         ],
       ),
-      child: Text(
-        usesLocalBridge
-            ? 'Web -> puente local: $endpoint -> remoto final: $remoteEndpoint'
-            : 'Remoto: $endpoint',
-        style: theme.textTheme.bodyMedium?.copyWith(
-          fontFamily: 'Consolas',
-          color: theme.colorScheme.onSurface,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: SizedBox(
+        width: double.infinity,
+        child: Text(
+          usesLocalBridge
+              ? 'Web -> puente local: $endpoint -> remoto final: $remoteEndpoint'
+              : 'Remoto: $endpoint',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontFamily: 'Consolas',
+            color: theme.colorScheme.onSurface,
+          ),
         ),
       ),
     );

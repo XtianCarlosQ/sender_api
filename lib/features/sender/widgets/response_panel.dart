@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/hover_glass_panel.dart';
 import '../sender_controller.dart';
 import '../sender_models.dart';
 
@@ -24,7 +25,7 @@ class ResponsePanel extends StatelessWidget {
         ? theme.colorScheme.error
         : palette.neonSoftColor;
 
-    return Container(
+    return HoverGlassPanel(
       decoration: BoxDecoration(
         color: palette.cardColor,
         borderRadius: BorderRadius.circular(20),
@@ -36,8 +37,9 @@ class ResponsePanel extends StatelessWidget {
           ),
         ],
       ),
+      padding: const EdgeInsets.all(18),
       child: Padding(
-        padding: const EdgeInsets.all(18),
+        padding: EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
