@@ -72,22 +72,33 @@ class _EndpointBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Leemos el tema para reutilizar su paleta actual.
     final ThemeData theme = Theme.of(context);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: theme.colorScheme.primary.withValues(alpha: 0.06),
+        color: theme.colorScheme.primary.withValues(alpha: 0.08),
         border: Border.all(
-          color: theme.colorScheme.primary.withValues(alpha: 0.12),
+          color: theme.colorScheme.secondary.withValues(alpha: 0.42),
         ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: theme.colorScheme.secondary.withValues(alpha: 0.12),
+            blurRadius: 18,
+          ),
+        ],
       ),
       child: Text(
         usesLocalBridge
             ? 'Web -> puente local: $endpoint -> remoto final: $remoteEndpoint'
             : 'Remoto: $endpoint',
-        style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'Consolas'),
+        style: theme.textTheme.bodyMedium?.copyWith(
+          fontFamily: 'Consolas',
+          color: theme.colorScheme.onSurface,
+        ),
       ),
     );
   }

@@ -2,79 +2,91 @@ import 'package:flutter/material.dart';
 
 /// Construye los temas visuales usados por la interfaz.
 abstract final class AppTheme {
-  /// Devuelve el tema claro con un contraste mas suave para no cansar la vista.
+  /// Devuelve el tema claro con azul fuerte, vidrio suave y acentos neon.
   static ThemeData light() {
-    const Color surface = Color(0xFFE3E1DB);
-    const Color surfaceHigh = Color(0xFFF1EEE7);
-    const Color ink = Color(0xFF1C3138);
-    const Color teal = Color(0xFF27535A);
-    const Color cyan = Color(0xFF70999D);
-    const Color accent = Color(0xFF416970);
+    const Color surface = Color(0xFF07111F);
+    const Color surfaceHigh = Color(0xFF0D1B33);
+    const Color ink = Color(0xFFE8F4FF);
+    const Color primaryBlue = Color(0xFF0D6EFD);
+    const Color electricBlue = Color(0xFF3ABEFF);
+    const Color accentBlue = Color(0xFF6EE7FF);
 
     final ColorScheme colorScheme = ColorScheme.fromSeed(
-      seedColor: teal,
-      brightness: Brightness.light,
-      primary: teal,
-      secondary: cyan,
+      seedColor: primaryBlue,
+      brightness: Brightness.dark,
+      primary: primaryBlue,
+      secondary: electricBlue,
       surface: surfaceHigh,
     ).copyWith(
-      primary: teal,
-      secondary: cyan,
-      tertiary: accent,
+      primary: primaryBlue,
+      secondary: electricBlue,
+      tertiary: accentBlue,
       surface: surfaceHigh,
       onSurface: ink,
-      error: const Color(0xFF9F3A32),
+      error: const Color(0xFFFF7A7A),
+      outline: const Color(0xFF3B82F6),
     );
 
     return _baseTheme(
       colorScheme: colorScheme,
       scaffoldBackgroundColor: surface,
-      panelColor: const Color(0xFFFBF8F2).withValues(alpha: 0.88),
-      inputFillColor: const Color(0xFFF4F1EA),
-      cardColor: const Color(0xFFF9F7F2).withValues(alpha: 0.92),
-      headerGradientSecondary: const Color(0xFFD5DDDA),
-      headerGradientTertiary: const Color(0xFFE6E1D7),
+      panelColor: const Color(0xAA0A1A31),
+      inputFillColor: const Color(0xCC0C2140),
+      cardColor: const Color(0xB30B1D38),
+      headerGradientSecondary: const Color(0xFF07172B),
+      headerGradientTertiary: const Color(0xFF020813),
       foregroundOnPrimaryButton: Colors.white,
-      shadowColor: const Color(0x10000000),
+      shadowColor: const Color(0x550051FF),
       textColor: ink,
+      panelBorderColor: const Color(0x803ABEFF),
+      neonGlowColor: const Color(0xFF39B8FF),
+      neonSoftColor: const Color(0xFF7BE7FF),
+      chipColor: const Color(0x990A2447),
+      codePanelColor: const Color(0xD90A1830),
     );
   }
 
-  /// Devuelve el tema oscuro con menor brillo y contraste agradable.
+  /// Devuelve el tema oscuro principal inspirado en paneles sci-fi azules.
   static ThemeData dark() {
-    const Color surface = Color(0xFF11181B);
-    const Color surfaceHigh = Color(0xFF1B2529);
-    const Color ink = Color(0xFFE5ECE8);
-    const Color teal = Color(0xFF79B0B3);
-    const Color cyan = Color(0xFF9AC8CB);
-    const Color accent = Color(0xFF5E8D92);
+    const Color surface = Color(0xFF040B16);
+    const Color surfaceHigh = Color(0xFF0A1426);
+    const Color ink = Color(0xFFEAF7FF);
+    const Color primaryBlue = Color(0xFF1188FF);
+    const Color electricBlue = Color(0xFF3FD0FF);
+    const Color accentBlue = Color(0xFF79F3FF);
 
     final ColorScheme colorScheme = ColorScheme.fromSeed(
-      seedColor: teal,
+      seedColor: primaryBlue,
       brightness: Brightness.dark,
-      primary: teal,
-      secondary: cyan,
+      primary: primaryBlue,
+      secondary: electricBlue,
       surface: surfaceHigh,
     ).copyWith(
-      primary: teal,
-      secondary: cyan,
-      tertiary: accent,
+      primary: primaryBlue,
+      secondary: electricBlue,
+      tertiary: accentBlue,
       surface: surfaceHigh,
       onSurface: ink,
-      error: const Color(0xFFFF8C7C),
+      error: const Color(0xFFFF8F88),
+      outline: const Color(0xFF1D4ED8),
     );
 
     return _baseTheme(
       colorScheme: colorScheme,
       scaffoldBackgroundColor: surface,
-      panelColor: const Color(0xFF182125).withValues(alpha: 0.94),
-      inputFillColor: const Color(0xFF222D31),
-      cardColor: const Color(0xFF1B2529).withValues(alpha: 0.95),
-      headerGradientSecondary: const Color(0xFF142024),
-      headerGradientTertiary: const Color(0xFF1B1F20),
-      foregroundOnPrimaryButton: const Color(0xFF071012),
-      shadowColor: const Color(0x26000000),
+      panelColor: const Color(0xA60A1322),
+      inputFillColor: const Color(0xCC0A1B33),
+      cardColor: const Color(0xB30A1730),
+      headerGradientSecondary: const Color(0xFF081428),
+      headerGradientTertiary: const Color(0xFF030813),
+      foregroundOnPrimaryButton: Colors.white,
+      shadowColor: const Color(0x66008CFF),
       textColor: ink,
+      panelBorderColor: const Color(0xAA39B8FF),
+      neonGlowColor: const Color(0xFF2EA7FF),
+      neonSoftColor: const Color(0xFF8AF2FF),
+      chipColor: const Color(0x9909162D),
+      codePanelColor: const Color(0xD9091426),
     );
   }
 
@@ -90,6 +102,11 @@ abstract final class AppTheme {
     required Color foregroundOnPrimaryButton,
     required Color shadowColor,
     required Color textColor,
+    required Color panelBorderColor,
+    required Color neonGlowColor,
+    required Color neonSoftColor,
+    required Color chipColor,
+    required Color codePanelColor,
   }) {
     return ThemeData(
       useMaterial3: true,
@@ -104,6 +121,11 @@ abstract final class AppTheme {
           headerGradientSecondary: headerGradientSecondary,
           headerGradientTertiary: headerGradientTertiary,
           shadowColor: shadowColor,
+          panelBorderColor: panelBorderColor,
+          neonGlowColor: neonGlowColor,
+          neonSoftColor: neonSoftColor,
+          chipColor: chipColor,
+          codePanelColor: codePanelColor,
         ),
       ],
       appBarTheme: AppBarTheme(
@@ -116,17 +138,19 @@ abstract final class AppTheme {
         filled: true,
         fillColor: inputFillColor,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        labelStyle: TextStyle(color: textColor.withValues(alpha: 0.86)),
+        hintStyle: TextStyle(color: textColor.withValues(alpha: 0.42)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: colorScheme.primary.withValues(alpha: 0.14)),
+          borderSide: BorderSide(color: panelBorderColor.withValues(alpha: 0.32)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: colorScheme.primary.withValues(alpha: 0.14)),
+          borderSide: BorderSide(color: panelBorderColor.withValues(alpha: 0.32)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: colorScheme.secondary, width: 1.2),
+          borderSide: BorderSide(color: neonSoftColor, width: 1.4),
         ),
       ),
       cardTheme: CardThemeData(
@@ -141,22 +165,24 @@ abstract final class AppTheme {
           foregroundColor: foregroundOnPrimaryButton,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          side: BorderSide(color: neonSoftColor.withValues(alpha: 0.55)),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: colorScheme.primary,
-          side: BorderSide(color: colorScheme.primary.withValues(alpha: 0.24)),
+          foregroundColor: colorScheme.secondary,
+          side: BorderSide(color: panelBorderColor.withValues(alpha: 0.55)),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.secondary,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         ),
       ),
+      iconTheme: IconThemeData(color: colorScheme.secondary),
       textTheme: TextTheme(
         headlineMedium: TextStyle(
           fontSize: 22,
@@ -164,8 +190,16 @@ abstract final class AppTheme {
           color: textColor,
           letterSpacing: -0.4,
         ),
-        titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: textColor),
-        titleMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: textColor),
+        titleLarge: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: textColor,
+        ),
+        titleMedium: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: textColor,
+        ),
         bodyLarge: TextStyle(fontSize: 14, height: 1.4, color: textColor),
         bodyMedium: TextStyle(fontSize: 13, height: 1.35, color: textColor),
       ),
@@ -175,7 +209,7 @@ abstract final class AppTheme {
 
 /// Agrupa colores de superficies para que la UI los reutilice por tema.
 class SenderSurfacePalette extends ThemeExtension<SenderSurfacePalette> {
-  /// Crea una paleta coherente para paneles, fondos y sombras.
+  /// Crea una paleta coherente para paneles, fondos, bordes y brillos.
   const SenderSurfacePalette({
     required this.panelColor,
     required this.inputFillColor,
@@ -183,6 +217,11 @@ class SenderSurfacePalette extends ThemeExtension<SenderSurfacePalette> {
     required this.headerGradientSecondary,
     required this.headerGradientTertiary,
     required this.shadowColor,
+    required this.panelBorderColor,
+    required this.neonGlowColor,
+    required this.neonSoftColor,
+    required this.chipColor,
+    required this.codePanelColor,
   });
 
   /// Color del contenedor principal flotante.
@@ -203,6 +242,21 @@ class SenderSurfacePalette extends ThemeExtension<SenderSurfacePalette> {
   /// Sombra principal del panel.
   final Color shadowColor;
 
+  /// Color del borde de vidrio.
+  final Color panelBorderColor;
+
+  /// Azul intenso usado para halos y brillos.
+  final Color neonGlowColor;
+
+  /// Azul claro usado para reflejos suaves.
+  final Color neonSoftColor;
+
+  /// Fondo de chips y micro paneles.
+  final Color chipColor;
+
+  /// Fondo de paneles tecnicos tipo consola/codigo.
+  final Color codePanelColor;
+
   @override
   SenderSurfacePalette copyWith({
     Color? panelColor,
@@ -211,6 +265,11 @@ class SenderSurfacePalette extends ThemeExtension<SenderSurfacePalette> {
     Color? headerGradientSecondary,
     Color? headerGradientTertiary,
     Color? shadowColor,
+    Color? panelBorderColor,
+    Color? neonGlowColor,
+    Color? neonSoftColor,
+    Color? chipColor,
+    Color? codePanelColor,
   }) {
     return SenderSurfacePalette(
       panelColor: panelColor ?? this.panelColor,
@@ -221,6 +280,11 @@ class SenderSurfacePalette extends ThemeExtension<SenderSurfacePalette> {
       headerGradientTertiary:
           headerGradientTertiary ?? this.headerGradientTertiary,
       shadowColor: shadowColor ?? this.shadowColor,
+      panelBorderColor: panelBorderColor ?? this.panelBorderColor,
+      neonGlowColor: neonGlowColor ?? this.neonGlowColor,
+      neonSoftColor: neonSoftColor ?? this.neonSoftColor,
+      chipColor: chipColor ?? this.chipColor,
+      codePanelColor: codePanelColor ?? this.codePanelColor,
     );
   }
 
@@ -245,6 +309,16 @@ class SenderSurfacePalette extends ThemeExtension<SenderSurfacePalette> {
           Color.lerp(headerGradientTertiary, other.headerGradientTertiary, t) ??
           headerGradientTertiary,
       shadowColor: Color.lerp(shadowColor, other.shadowColor, t) ?? shadowColor,
+      panelBorderColor:
+          Color.lerp(panelBorderColor, other.panelBorderColor, t) ??
+          panelBorderColor,
+      neonGlowColor:
+          Color.lerp(neonGlowColor, other.neonGlowColor, t) ?? neonGlowColor,
+      neonSoftColor:
+          Color.lerp(neonSoftColor, other.neonSoftColor, t) ?? neonSoftColor,
+      chipColor: Color.lerp(chipColor, other.chipColor, t) ?? chipColor,
+      codePanelColor:
+          Color.lerp(codePanelColor, other.codePanelColor, t) ?? codePanelColor,
     );
   }
 }

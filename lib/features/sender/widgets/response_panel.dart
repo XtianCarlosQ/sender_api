@@ -1,28 +1,41 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../sender_controller.dart';
 import '../sender_models.dart';
 
-/// Shows the latest backend response, loading state, or transport error.
+/// Muestra la ultima respuesta del backend o el error de transporte.
 class ResponsePanel extends StatelessWidget {
-  /// Creates the response visualization panel.
+  /// Crea el panel visual de respuesta.
   const ResponsePanel({super.key, required this.controller});
 
-  /// Controller that owns the latest response snapshot.
+  /// Controlador que contiene la respuesta mas reciente.
   final SenderController controller;
 
   @override
   Widget build(BuildContext context) {
-    // We read the theme once so all child widgets share the same visual tokens.
+    // Leemos tema, paleta y respuesta actual una sola vez.
     final ThemeData theme = Theme.of(context);
-    // We cache the latest response because several sections use the same object.
+    final SenderSurfacePalette palette = theme.extension<SenderSurfacePalette>()!;
     final SenderResponse? response = controller.latestResponse;
-    // Errors use the error color; successful or idle states keep the primary one.
+
+    // Si hubo error usamos color de error; si no, usamos el azul del sistema.
     final Color tone = response?.hasError == true
         ? theme.colorScheme.error
-        : theme.colorScheme.primary;
+        : palette.neonSoftColor;
 
-    return Card(
+    return Container(
+      decoration: BoxDecoration(
+        color: palette.cardColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: palette.panelBorderColor.withValues(alpha: 0.56)),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: palette.neonGlowColor.withValues(alpha: 0.12),
+            blurRadius: 22,
+          ),
+        ],
+      ),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -37,7 +50,7 @@ class ResponsePanel extends StatelessWidget {
                 _StateChip(
                   label: 'Estado',
                   value: controller.isLoading ? 'loading' : 'idle',
-                  color: theme.colorScheme.secondary,
+                  color: palette.neonSoftColor,
                 ),
                 _StateChip(
                   label: 'Status',
@@ -61,7 +74,7 @@ class ResponsePanel extends StatelessWidget {
             ),
             if (response?.isWebBridgeError == true || response?.isCorsError == true) ...<Widget>[
               const SizedBox(height: 12),
-              _BridgeHint(theme: theme),
+              _BridgeHint(theme: theme, palette: palette),
             ],
           ],
         ),
@@ -70,11 +83,16 @@ class ResponsePanel extends StatelessWidget {
   }
 }
 
-/// Gives the learner a focused explanation when the web helper is missing.
+/// Da una explicacion puntual cuando falta el puente local web.
 class _BridgeHint extends StatelessWidget {
-  const _BridgeHint({required this.theme});
+  /// Crea el bloque de ayuda para el modo web.
+  const _BridgeHint({required this.theme, required this.palette});
 
+  /// Tema actual de la app.
   final ThemeData theme;
+
+  /// Paleta visual extendida del tema activo.
+  final SenderSurfacePalette palette;
 
   @override
   Widget build(BuildContext context) {
@@ -82,10 +100,10 @@ class _BridgeHint extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.error.withValues(alpha: 0.08),
+        color: palette.codePanelColor,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: theme.colorScheme.error.withValues(alpha: 0.18),
+          color: theme.colorScheme.error.withValues(alpha: 0.30),
         ),
       ),
       child: Text(
@@ -97,26 +115,37 @@ class _BridgeHint extends StatelessWidget {
   }
 }
 
-/// Small metadata chip used by the response panel summary.
+/// Muestra un chip de estado pequeño con borde y brillo azul.
 class _StateChip extends StatelessWidget {
+  /// Crea un chip compacto de metadatos.
   const _StateChip({
     required this.label,
     required this.value,
     required this.color,
   });
 
+  /// Etiqueta descriptiva del valor.
   final String label;
+
+  /// Valor visible dentro del chip.
   final String value;
+
+  /// Color principal del borde y del texto resaltado.
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final SenderSurfacePalette palette = theme.extension<SenderSurfacePalette>()!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
+        color: palette.chipColor,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.withValues(alpha: 0.42)),
+        boxShadow: <BoxShadow>[
+          BoxShadow(color: color.withValues(alpha: 0.14), blurRadius: 16),
+        ],
       ),
       child: RichText(
         text: TextSpan(
@@ -134,21 +163,28 @@ class _StateChip extends StatelessWidget {
   }
 }
 
-/// Scrollable text section used for raw body and error outputs.
+/// Muestra un bloque de texto tecnico para body y errores.
 class _ResponseSection extends StatelessWidget {
+  /// Crea una seccion de salida reutilizable.
   const _ResponseSection({
     required this.title,
     required this.content,
     this.tone,
   });
 
+  /// Titulo corto del bloque.
   final String title;
+
+  /// Texto que se renderiza dentro del panel.
   final String content;
+
+  /// Color opcional para remarcar errores.
   final Color? tone;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final SenderSurfacePalette palette = theme.extension<SenderSurfacePalette>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -159,10 +195,10 @@ class _ResponseSection extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 68),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF6F4EF),
+            color: palette.codePanelColor,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: (tone ?? theme.colorScheme.primary).withValues(alpha: 0.12),
+              color: (tone ?? palette.panelBorderColor).withValues(alpha: 0.42),
             ),
           ),
           child: SelectableText(

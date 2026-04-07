@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../sender_controller.dart';
 import '../sender_models.dart';
 
-/// Displays the main event form used to build the outgoing payload.
+/// Muestra el formulario principal que construye el payload de salida.
 class EventForm extends StatefulWidget {
-  /// Creates the sender event form.
+  /// Crea el formulario del sender.
   const EventForm({super.key, required this.controller});
 
-  /// Controller that provides current values and mutations.
+  /// Controlador que expone valores y acciones del flujo.
   final SenderController controller;
 
   @override
@@ -29,8 +30,8 @@ class _EventFormState extends State<EventForm> {
   @override
   void didUpdateWidget(covariant EventForm oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _syncControllerValue(_eventTypeController, widget.controller.eventType);
-    _syncControllerValue(_messageController, widget.controller.message);
+    _sincronizarTexto(_eventTypeController, widget.controller.eventType);
+    _sincronizarTexto(_messageController, widget.controller.message);
   }
 
   @override
@@ -42,10 +43,12 @@ class _EventFormState extends State<EventForm> {
 
   @override
   Widget build(BuildContext context) {
-    // We read the theme once to keep typography and colors consistent.
+    // Leemos tema y paleta para reutilizar colores del estilo glass/neon.
     final ThemeData theme = Theme.of(context);
+    final SenderSurfacePalette palette = theme.extension<SenderSurfacePalette>()!;
 
-    return Card(
+    return Container(
+      decoration: _decoracionGlass(palette),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -81,14 +84,26 @@ class _EventFormState extends State<EventForm> {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.05),
+                color: palette.codePanelColor,
                 borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: palette.panelBorderColor.withValues(alpha: 0.46),
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: palette.neonGlowColor.withValues(alpha: 0.12),
+                    blurRadius: 18,
+                  ),
+                ],
               ),
               child: Text(
                 'event_type=${widget.controller.eventType} | '
                 'message=${widget.controller.message} | '
                 'alarm_type=${widget.controller.alarmType.apiValue}',
-                style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'Consolas'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontFamily: 'Consolas',
+                  color: theme.colorScheme.onSurface,
+                ),
               ),
             ),
             if (widget.controller.isAdvancedEditorVisible) ...<Widget>[
@@ -117,6 +132,7 @@ class _EventFormState extends State<EventForm> {
               const SizedBox(height: 12),
               DropdownButtonFormField<AlarmType>(
                 initialValue: widget.controller.alarmType,
+                dropdownColor: palette.codePanelColor,
                 items: AlarmType.values
                     .map(
                       (AlarmType alarmType) => DropdownMenuItem<AlarmType>(
@@ -166,8 +182,8 @@ class _EventFormState extends State<EventForm> {
     );
   }
 
-  /// Keeps visible text fields aligned with controller changes.
-  void _syncControllerValue(TextEditingController textController, String value) {
+  /// Mantiene sincronizados los campos visibles con el estado del controlador.
+  void _sincronizarTexto(TextEditingController textController, String value) {
     if (textController.text == value) {
       return;
     }
@@ -175,6 +191,21 @@ class _EventFormState extends State<EventForm> {
       text: value,
       selection: TextSelection.collapsed(offset: value.length),
       composing: TextRange.empty,
+    );
+  }
+
+  /// Reutiliza una decoracion de vidrio azul para paneles principales.
+  BoxDecoration _decoracionGlass(SenderSurfacePalette palette) {
+    return BoxDecoration(
+      color: palette.cardColor,
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: palette.panelBorderColor.withValues(alpha: 0.56)),
+      boxShadow: <BoxShadow>[
+        BoxShadow(
+          color: palette.neonGlowColor.withValues(alpha: 0.16),
+          blurRadius: 22,
+        ),
+      ],
     );
   }
 }
